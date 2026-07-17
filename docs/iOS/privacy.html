@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthSnap · Privacy Policy · 隐私政策</title>
+<style>
+  :root {
+    --ink: #0a0a0f;
+    --ink2: #3f3f46;
+    --ink3: #71717a;
+    --divider: #e4e4e7;
+    --paper: #fafafc;
+    --cobalt: #295af0;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+    line-height: 1.6;
+  }
+  .page { max-width: 720px; margin: 0 auto; padding: 48px 24px 96px; }
+  header { border-bottom: 1px solid var(--divider); padding-bottom: 24px; margin-bottom: 32px; }
+  header h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+  header .subtitle { color: var(--ink3); font-size: 13px; letter-spacing: 0.02em; }
+  header .effective { color: var(--ink3); font-size: 12px; margin-top: 12px; }
+
+  nav.lang { display: inline-flex; gap: 4px; padding: 4px; background: #fff;
+    border: 1px solid var(--divider); border-radius: 999px; margin-bottom: 24px; }
+  nav.lang button { border: 0; background: transparent; color: var(--ink2);
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 500;
+  }
+  nav.lang button.active { background: var(--cobalt); color: white; }
+
+  section h2 { font-size: 18px; margin: 32px 0 12px; letter-spacing: -0.005em; }
+  section p, section ul { color: var(--ink2); font-size: 15px; margin: 0 0 12px; }
+  section ul { padding-left: 20px; }
+  section li { margin: 4px 0; }
+  section code { background: rgba(41, 90, 240, 0.08); color: var(--cobalt);
+    padding: 1px 6px; border-radius: 4px; font-family: "SF Mono", ui-monospace, monospace; font-size: 13px; }
+  section a { color: var(--cobalt); }
+
+  footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--divider);
+    color: var(--ink3); font-size: 12px; }
+  footer a { color: var(--ink3); }
+
+  [data-lang] { display: none; }
+  [data-lang].visible { display: block; }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #f0f0f5;
+      --ink2: #a1a1aa;
+      --ink3: #71717a;
+      --divider: #2a2a30;
+      --paper: #0f0f14;
+      --cobalt: #6d8fff;
+    }
+    nav.lang { background: #1a1a20; }
+    section code { background: rgba(109, 143, 255, 0.15); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="lang">
+    <button data-set-lang="zh" class="active">中文</button>
+    <button data-set-lang="en">English</button>
+  </nav>
+
+  <!-- ─────────── 中文 ─────────── -->
+
+  <div data-lang="zh" class="visible">
+    <header>
+      <h1>WealthSnap 隐私政策</h1>
+      <div class="subtitle">Personal wealth tracking · 本地为先</div>
+      <div class="effective">生效日期：2026-07-17</div>
+    </header>
+
+    <section>
+      <h2>一句话说清</h2>
+      <p>WealthSnap 不收集你的任何数据 · 不向任何服务器发送 · 没有分析统计 · 没有跟踪 · 没有账户体系 · 没有云同步。</p>
+    </section>
+
+    <section>
+      <h2>数据存哪里</h2>
+      <ul>
+        <li>你输入的所有财务数据（账户、资产、目标、快照、分类、AI 对话）都保存在你设备上的 SwiftData 本地数据库中 · iOS 静态加密。</li>
+        <li>AI 服务商的 API Key 保存在 iOS 钥匙串（Keychain）· 不进代码 · 不进 Git · 不进跨设备备份。</li>
+        <li>WealthSnap <strong>没有</strong>后端服务器 · 我们看不到、也无法访问你的任何数据。</li>
+        <li>不同步到 iCloud。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>AI 功能如何工作</h2>
+      <p>当你配置了 AI 服务商的 API Key（Anthropic Claude / OpenAI / DeepSeek / Moonshot Kimi / Alibaba Qwen / Groq / OpenRouter / 或自定义）· 你在 Ask tab 里的提问、以及你财务数据的一份摘要 · 会通过 HTTPS 加密直连你选择的服务商。</p>
+      <p>这个网络请求<strong>从你的设备直接发到 AI 服务商</strong>：</p>
+      <ul>
+        <li>WealthSnap 没有中间服务器</li>
+        <li>我们不查看、不记录、不存储这些请求</li>
+        <li>请求内容和响应由 AI 服务商按他们各自的隐私政策处理</li>
+      </ul>
+      <p>使用前请阅读你所选服务商的隐私政策。你可以随时在 Settings · AI 配置里删除 API Key · 之后 AI 功能不会再发起任何网络请求。</p>
+    </section>
+
+    <section>
+      <h2>网络请求清单</h2>
+      <p>整个应用只有一种网络请求 · 且完全由用户主动触发：</p>
+      <ul>
+        <li><strong>AI 对话</strong> · 只在用户在 Ask tab 发送消息时发起 · 目标是用户配置的 AI 服务商 endpoint · HTTPS。</li>
+      </ul>
+      <p>除此之外 · WealthSnap 不进行任何网络通信。不上报崩溃 · 不做统计 · 不发心跳。</p>
+    </section>
+
+    <section>
+      <h2>你的权利</h2>
+      <ul>
+        <li><strong>导出</strong> · 通过 Settings → 数据 → 导出全部数据 · 得到一份 JSON · 包含账户/资产/目标/快照/对话 · 不包含 API Key。</li>
+        <li><strong>删除</strong> · 卸载 App 即可删除全部本地数据。开发版还提供"清空所有数据"按钮。</li>
+        <li><strong>切换 AI 服务商</strong> · 随时切换或清除 · 数据不受影响。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>儿童</h2>
+      <p>本应用不针对 13 岁以下儿童 · 也不有意收集儿童数据（我们不收集任何用户数据）。</p>
+    </section>
+
+    <section>
+      <h2>更新</h2>
+      <p>本政策若更新 · 会通过 App Store 更新说明告知。任何涉及新增数据收集的变更 · 都会在应用内明确提示并请求同意。</p>
+    </section>
+
+    <section>
+      <h2>联系我们</h2>
+      <p>作者：xunwang</p>
+      <p>邮箱：<a href="mailto:same4869@163.com">same4869@163.com</a></p>
+    </section>
+
+    <footer>
+      <p>© 2026 xunwang · WealthSnap</p>
+    </footer>
+  </div>
+
+  <!-- ─────────── English ─────────── -->
+
+  <div data-lang="en">
+    <header>
+      <h1>WealthSnap Privacy Policy</h1>
+      <div class="subtitle">Personal wealth tracking · Local-first</div>
+      <div class="effective">Effective Date: 2026-07-17</div>
+    </header>
+
+    <section>
+      <h2>The one-liner</h2>
+      <p>WealthSnap collects <strong>zero</strong> data from you and transmits <strong>nothing</strong> to us. No analytics, no tracking, no accounts, no cloud sync.</p>
+    </section>
+
+    <section>
+      <h2>Where your data lives</h2>
+      <ul>
+        <li>Every piece of financial data you enter (accounts, assets, goals, snapshots, categories, AI chat history) is stored locally on your device in a SwiftData database, encrypted at rest by iOS.</li>
+        <li>AI provider API keys are stored in the iOS Keychain — never in source code, git, or any backup that leaves your device.</li>
+        <li>WealthSnap has <strong>no</strong> backend server. We can't see or access any of your data.</li>
+        <li>Nothing syncs to iCloud.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How the AI feature works</h2>
+      <p>When you configure an AI provider API key (Anthropic Claude, OpenAI, DeepSeek, Moonshot Kimi, Alibaba Qwen, Groq, OpenRouter, or a custom endpoint), your Ask-tab questions and a snapshot of your financial data are sent over HTTPS directly to the provider you chose.</p>
+      <p>This request <strong>goes straight from your device to the AI provider</strong>:</p>
+      <ul>
+        <li>WealthSnap has no intermediate server</li>
+        <li>We do not read, log, or store these requests</li>
+        <li>The content and response are governed by that provider's privacy policy, not ours</li>
+      </ul>
+      <p>Read your chosen provider's privacy policy before entering a key. You can delete your API key at any time in Settings → AI Configuration; after that, the AI feature makes no network calls at all.</p>
+    </section>
+
+    <section>
+      <h2>Every network request</h2>
+      <p>The app makes exactly one class of network request, all user-initiated:</p>
+      <ul>
+        <li><strong>AI conversation</strong> — fires only when you send a message in the Ask tab, targets your configured AI provider endpoint, HTTPS.</li>
+      </ul>
+      <p>Beyond that, WealthSnap does not talk to the network. No crash reporting, no analytics, no heartbeats.</p>
+    </section>
+
+    <section>
+      <h2>Your rights</h2>
+      <ul>
+        <li><strong>Export</strong> · Settings → Data → Export gives you a JSON file with all accounts / assets / goals / snapshots / chats. API keys are never included.</li>
+        <li><strong>Delete</strong> · Uninstalling the app removes all local data. Debug builds also include a "Wipe all data" button.</li>
+        <li><strong>Switch AI providers</strong> · Change or clear providers any time; your financial data is unaffected.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Children</h2>
+      <p>WealthSnap is not directed at children under 13, and we do not knowingly collect data from children (we do not collect data from anyone).</p>
+    </section>
+
+    <section>
+      <h2>Updates</h2>
+      <p>Material changes to this policy will be surfaced through the App Store release notes. Any change that would introduce data collection would require explicit in-app consent.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Author: xunwang</p>
+      <p>Email: <a href="mailto:same4869@163.com">same4869@163.com</a></p>
+    </section>
+
+    <footer>
+      <p>© 2026 xunwang · WealthSnap</p>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+  // Language switcher — persists choice in localStorage. Defaults to
+  // the browser preferred language if no prior pick.
+  (function () {
+    var buttons = document.querySelectorAll("nav.lang button");
+    var panels = document.querySelectorAll("[data-lang]");
+
+    function apply(lang) {
+      panels.forEach(function (p) {
+        p.classList.toggle("visible", p.getAttribute("data-lang") === lang);
+      });
+      buttons.forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-set-lang") === lang);
+      });
+      document.documentElement.lang = (lang === "zh") ? "zh-Hans" : "en";
+      try { localStorage.setItem("wealthsnap_privacy_lang", lang); } catch (e) {}
+    }
+
+    var initial;
+    try { initial = localStorage.getItem("wealthsnap_privacy_lang"); } catch (e) {}
+    if (!initial) {
+      initial = (navigator.language || "en").toLowerCase().indexOf("zh") === 0 ? "zh" : "en";
+    }
+    apply(initial);
+
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        apply(b.getAttribute("data-set-lang"));
+      });
+    });
+  })();
+</script>
+</body>
+</html>
